@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="dashboard.html" class="nav-brand">
+                <span style="font-size: 1.5rem;">₹</span>ExpenseTracker <span
+                    style="font-size: 0.8rem; opacity: 0.8; margin-left: 10px;">ADMIN</span>
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html" style="color: var(--text-main); margin-right: 20px;">User Dashboard</a>
+                <button class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container active-content" style="margin-top: 40px;">
+        <div class="grid-2 mb-4">
+            <div class="card">
+                <h3 class="text-muted" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Total
+                    Users</h3>
+                <p id="total-users" class="stat-value text-primary">0</p>
+            </div>
+            <div class="card">
+                <h3 class="text-muted" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Locked
+                    / Disabled Users</h3>
+                <p id="locked-users" class="stat-value text-danger">0</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="flex justify-between items-center mb-4">
+                <h2>User Management</h2>
+                <div class="flex gap-4">
+                    <!-- Search or filter could go here -->
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Failed Attempts</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

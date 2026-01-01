@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-box {
+            width: 400px;
+            padding: 40px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-btn {
+            background: none;
+            color: var(--primary);
+            padding: 0;
+            text-decoration: underline;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card" id="login-box">
+            <div class="text-center mb-4">
+                <h1 style="color: var(--primary); font-size: 2rem;">ExpenseTracker</h1>
+                <p class="text-muted">Welcome back! Please login to your account.</p>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username"
+                        style="display:block; margin-bottom:5px; font-weight:500;">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password"
+                        style="display:block; margin-bottom:5px; font-weight:500;">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-full" style="padding: 0.8rem;">Login</button>
+            </form>
+
+            <div class="text-center mt-4" style="font-size: 0.9rem;">
+                <span class="text-muted">Don't have an account?</span>
+                <span class="toggle-link" onclick="toggleAuth('signup')">Sign Up</span>
+            </div>
+            <div id="login-error"
+                style="color: var(--danger); text-align: center; margin-top: 10px; font-size: 0.9rem;"></div>
+        </div>
+
+        <div class="auth-card" id="signup-box" style="display: none;">
+            <div class="text-center mb-4">
+                <h1 style="color: var(--primary); font-size: 2rem;">Join Us</h1>
+                <p class="text-muted">Create your account to start tracking.</p>
+            </div>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:500;">Username</label>
+                    <input type="text" id="signup-username" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:500;">Email</label>
+                    <input type="email" id="signup-email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:500;">Password</label>
+                    <input type="password" id="signup-password" placeholder="Min 6 characters" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-full" style="padding: 0.8rem;">Create Account</button>
+            </form>
+
+            <div class="text-center mt-4" style="font-size: 0.9rem;">
+                <span class="text-muted">Already have an account?</span>
+                <span class="toggle-link" onclick="toggleAuth('login')">Login</span>
+            </div>
+            <div id="signup-error"
+                style="color: var(--danger); text-align: center; margin-top: 10px; font-size: 0.9rem;"></div>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

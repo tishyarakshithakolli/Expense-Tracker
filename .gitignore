@@ -1,0 +1,11 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+*.class
+.idea/
+*.iml
+.DS_Store
+.vscode/
+
+# Ignore actual application properties containing secrets
+src/main/resources/application.properties

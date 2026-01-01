@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="#" class="nav-brand">
+                <span style="font-size: 1.5rem;">₹</span>ExpenseTracker
+            </a>
+            <div class="nav-links">
+                <a id="admin-link" href="admin.html"
+                    style="display:none; color: var(--text-main); margin-right: 20px; font-weight: 500;">Admin Panel</a>
+                <span id="user-display" style="font-weight: 500; color: var(--text-main);"></span>
+                <button class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container active-content" style="margin-top: 40px;">
+        <div class="grid-2 mb-4">
+            <div class="card">
+                <h3 class="text-muted" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Total
+                    Expenses</h3>
+                <p id="total-expenses" class="stat-value text-primary">₹0.00</p>
+            </div>
+            <div class="card">
+                <h3 class="text-muted" style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">This
+                    Month</h3>
+                <p id="month-expenses" class="stat-value text-secondary">₹0.00</p>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="grid-2 mb-4" style="grid-template-columns: 2fr 1fr; gap: 20px;">
+            <div class="card">
+                <h3>Visual Analytics</h3>
+                <div class="grid-2" style="margin-top: 15px;">
+                    <div><canvas id="categoryChart"></canvas></div>
+                    <div><canvas id="trendChart"></canvas></div>
+                </div>
+            </div>
+            <div class="card" style="background: linear-gradient(135deg, #fff 0%, #f3f4f6 100%);">
+                <h3>Smart Insights 💡</h3>
+                <ul id="insights-list" style="list-style: none; padding: 0; margin-top: 15px;"></ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="flex justify-between items-center mb-4">
+                <h2>My Expenses</h2>
+                <div class="flex gap-4">
+                    <select id="filter-year" onchange="loadExpenses()"
+                        style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <!-- Years populated by JS -->
+                    </select>
+                    <select id="filter-month" onchange="loadExpenses()"
+                        style="padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px;">
+                        <option value="">All Months</option>
+                        <option value="0">January</option>
+                        <option value="1">February</option>
+                        <option value="2">March</option>
+                        <option value="3">April</option>
+                        <option value="4">May</option>
+                        <option value="5">June</option>
+                        <option value="6">July</option>
+                        <option value="7">August</option>
+                        <option value="8">September</option>
+                        <option value="9">October</option>
+                        <option value="10">November</option>
+                        <option value="11">December</option>
+                    </select>
+                    <select id="filter-category" onchange="loadExpenses()" style="width: 200px; padding: 0.6rem;">
+                        <option value="">All Categories</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="showAddModal()">
+                        <span style="font-size: 1.2rem; margin-right: 5px;">+</span> Add Expense
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-table-body">
+                        <!-- Expenses will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="add-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3>Add New Expense</h3>
+                <button onclick="closeAddModal()"
+                    style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+            </div>
+            <form id="add-expense-form">
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:500;">Amount</label>
+                    <input type="number" id="ex-amount" placeholder="0.00" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:500;">Category</label>
+                    <select id="ex-category" required>
+                        <option value="" disabled selected>Select Category</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:500;">Date</label>
+                    <input type="date" id="ex-date" required>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:500;">Description</label>
+                    <input type="text" id="ex-desc" placeholder="What was this for?">
+                </div>
+
+                <div class="flex justify-between mt-4">
+                    <button type="button" onclick="closeAddModal()" class="btn btn-outline">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
